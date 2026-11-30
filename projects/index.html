@@ -19,16 +19,17 @@
         <main><div class="content-block">
             <h1>Projects</h1>
             <p style="margin: 0px; text-align: center; margin-inline: auto;">
-            <b>&lt; All projects  are concieved of and created WITHOUT the use of generative AI &gt;<br>&lt; for the purpose of cultivating my own skillset and problem-solving skills &gt;</b>
+            <b>All projects are concieved of and created WITHOUT the use of generative AI or LLMs for the purpose of cultivating my own comprehensive skillset and problem-solving skills.</b>
             </p>
             <ul id="projects">
             <li>
                 <a href="https://github.com/The0zymandias/dicethronehomebrew.party-website">DiceThroneHomebrew.party</a> <b>(Actively Developing)</b>
                 This is a full-stack web application designed for the community of the Dice Throne board game players who want to play matches with homemade characters over the internet. I wrote both 
                 <a href="https://github.com/The0zymandias/dicethronehomebrew.party-website">the frontend</a> and <a href="https://github.com/The0zymandias/dicethronehomebrew.party-server">the backend</a>,
-                and coordinate a small fleet of volunteers who host multiple instance of the server on multiple hosts in case one of them goes down. The client and server use the Websocket protocol
-                to communicate. Naturall, the server is a Python 3.14 application and the client is a static website that utilized Fabric.js to render the desktop. The custom heros use a simple
-                spreadsheet-based format that is easy to understand and is documented <a href="https://docs.google.com/spreadsheets/d/19db7eK4yn-q4QDLYKBnW2ozMjcLXIrHJGUybYgnLVK0/edit?usp=sharing">here</a>.
+                and coordinate a small fleet of volunteers who host multiple instance of the server on multiple hosts in case one of them goes down. The client and server communicate using a custom-made 
+                JSON-based protocol over Websockets. The server (backend) is a Python 3.14 application and the client is a static website that utilizes HTML5's Canvas to render a table-top. The custom heros use a simple
+                spreadsheet-based format that is easy to understand and is documented <a href="https://docs.google.com/spreadsheets/d/19db7eK4yn-q4QDLYKBnW2ozMjcLXIrHJGUybYgnLVK0/edit?usp=sharing">here</a>. this
+                project is very new, and I fully intend for it to be a long-term endevour that takes a handful of months to make before it is high enough quality for general use.
             </li>
             <li>
                 <a href="https://github.com/The0zymandias/Website">My Portfolio Website</a> <b>(2026) (Continuously Updated)</b>
@@ -41,6 +42,34 @@
                 It is written in Python 3.14 and makes use of various technologies, including the JSON specification, python pip, SHA-256 hashing, and the Selenium WebDriver (used for exploring and 
                 interacting with websites). This honeymonkey runs through the CTF (capture the flag) website to complete cyber security challenges, check hashes 
                 of files to make sure they aren't corrupted, and report when any of that fails.
+            </li>
+            <li>
+                <a href="">My Homelab</a> <b>(2026) (Continuously Updated)</b> My grandparents donated me an old, 2013-era Windows 8 computer. Since this computer is not up to modern standards for desktop hardware,
+                I wiped the hard drive, added a SATA SSD, and installed Debian 13 to use it as a server and practice system administration. I have since added a second former desktop computer that runs
+                it's own services. The software that run on my servers include:
+                <ul>
+                    <li>Tailscale, for a wide variety of reasons:</li>
+                    <ul>
+                        <li>Secure, remote access to the server and some of its services</li>
+                        <li>I briefly used Tailscale Funnel to host my resume website (Tailscale Funnel acts as a reverse-proxy that uses Let's Encrypt to provide TLS certificates)</li>
+                        <li>
+                            I use Tailscale's Exit Node feature to access the Internet from my home's IP address while out and about. This carries some benefits of a VPN: If I am
+                            in a part of the world where the internet is censored or different, I can use my Exit Node to view the Internet from Ohio.
+                        </li>
+                        <li>For remote access to files on other personal devices</li>
+                        <li>For allowing my devices to communicate peer-to-peer, which is dissallowed on much of OSU's WiFi</li>
+                    </ul>
+                    <li>SSHD, a ssh server I've configured to be secure. It only allows pubkey logins, and the only allowed key I hold and requires a password. I use it frequently for sysadmin purposes.</li>
+                    <li>A minecraft server, courtesy of <a href="https://fabricmc.net/use/server/">Fabric</a>. I set up a systemd service that runs a Java .jar file on a specific port with specific configuration</li>
+                    <li>
+                        A private eBook server, specifically Kavita, that I use to read almost all of my books. I serve it to the internet inside a homemade Docker Compose that uses Cloudflare's Tunnel
+                        service to act as a reverse proxy
+                    </li>
+                    <li>A daily apt update && upgrade, which is managed by the unattended-upgrades package (the same background updates service that Ubuntu uses)</li>
+                    <li>Regular reboots to apply system updates</li>
+                    <li>fail2ban, a service that aims to stop spam by blocking IP addresses that send nonsensical requests at specific frequencies</li>
+                    <li>firewalld, a common firewall dameon used in Red Hat Enterprise linux, used here to restrict incoming traffic</li>
+                </ul> 
             </li>
             <li>
                 <a href="https://github.com/The0zymandias/FBI-Theme-Unistore">FBI Theme Unistore</a> <b>(2026)</b>
